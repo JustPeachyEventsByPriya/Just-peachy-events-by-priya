@@ -32,11 +32,11 @@ export const workCategories = [
 export type WorkCategory = typeof workCategories[number][0]
 
 export function workHref(category?: WorkCategory) {
-  return category ? '#/work/' + category : '#/work'
+  return category ? `/work/${category}/` : '/work/'
 }
 
-export function readWorkRoute(hash: string) {
-  const parts = hash.split('/')
-  const category = workCategories.find(([id]) => id === parts[2])?.[0]
-  return { isWork: parts[0] === '#' && parts[1] === 'work', category }
+export function readWorkRoute(path: string) {
+  const normalized = path.endsWith('/') ? path : path + '/'
+  const category = workCategories.find(([id]) => workHref(id) === normalized)?.[0]
+  return { isWork: normalized === workHref() || category !== undefined, category }
 }

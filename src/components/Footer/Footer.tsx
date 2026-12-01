@@ -1,3 +1,4 @@
+import { workHref } from '../../data/workNavigation'
 import './Footer.css'
 
 function Footer() {
@@ -8,7 +9,7 @@ function Footer() {
       <div className="footer__container">
         <div className="footer__main">
           <div className="footer__brand">
-            <a className="footer__logo" href="#" aria-label="Just Peachy Events home">
+            <a className="footer__logo" href="/" aria-label="Just Peachy Events home">
               <span>JUST PEACHY EVENTS</span>
               <small>by Priya</small>
             </a>
@@ -23,11 +24,11 @@ function Footer() {
             <p className="footer__heading">Explore</p>
 
             <nav aria-label="Footer navigation">
-              <a href="#">Home</a>
-              <a href="#services">Services</a>
-              <a href="#/work">Gallery</a>
-              <a href="#about">About</a>
-              <a href="#contact">Request a Quote</a>
+              <a href="/">Home</a>
+              <a href="/#services">Services</a>
+              <a href={workHref()}>Gallery</a>
+              <a href="/#about">About</a>
+              <a href="/#contact">Request a Quote</a>
             </nav>
           </div>
 

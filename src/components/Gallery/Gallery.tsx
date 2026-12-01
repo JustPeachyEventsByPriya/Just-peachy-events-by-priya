@@ -4,6 +4,7 @@ import './Gallery.css'
 
 function Gallery({ category }: { category?: WorkCategory } = {}) {
   const visible = category ? galleryItems.filter(item => item.service === category) : galleryItems
+  const categoryTitle = workCategories.find(([id]) => id === category)?.[1]
 
   return (
     <section
@@ -16,9 +17,9 @@ function Gallery({ category }: { category?: WorkCategory } = {}) {
           <div>
             <p className="gallery__eyebrow">Our Work</p>
 
-            <h2 id="gallery-title" className="gallery__title">
-              Moments we've brought to life
-            </h2>
+            <h1 id="gallery-title" className="gallery__title">
+              {categoryTitle ?? "Moments we've brought to life"}
+            </h1>
           </div>
 
           <p className="gallery__intro">

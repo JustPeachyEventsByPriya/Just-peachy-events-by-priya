@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
+import { workHref } from '../../data/workNavigation';
 import './Header.css';
 
 const navigation = [
-  { label: 'Home', href: '#' },
-  { label: 'Services', href: '#services' },
-  { label: 'Gallery', href: '#/work' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Gallery', href: workHref() },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 function Header() {
@@ -35,7 +36,7 @@ function Header() {
       <div className="header__container">
         <a
           className="header__brand"
-          href="#"
+          href="/"
           aria-label="Just Peachy Events home"
           onClick={closeMenu}
         >

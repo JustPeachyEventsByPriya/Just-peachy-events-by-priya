@@ -9,7 +9,7 @@ describe('Footer', () => {
 
     expect(
       screen.getByRole('link', { name: 'Just Peachy Events home' }),
-    ).toHaveAttribute('href', '#')
+    ).toHaveAttribute('href', '/')
 
     expect(
       screen.getByText(/serving durham region/i),
@@ -30,14 +30,14 @@ describe('Footer', () => {
 
     expect(
       screen.getByRole('link', { name: /services/i }),
-    ).toHaveAttribute('href', '#services')
+    ).toHaveAttribute('href', '/#services')
 
     expect(
       screen.getByRole('link', { name: /gallery/i }),
-    ).toHaveAttribute('href', '#/work')
+    ).toHaveAttribute('href', '/work/')
 
     expect(
       screen.getByRole('link', { name: /request a quote/i }),
-    ).toHaveAttribute('href', '#contact')
+    ).toHaveAttribute('href', '/#contact')
   })
 })

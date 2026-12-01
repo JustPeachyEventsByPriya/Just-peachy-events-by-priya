@@ -10,10 +10,21 @@ describe('Gallery', () => {
 
     expect(
       screen.getByRole('heading', {
-        level: 2,
+        level: 1,
         name: /moments we've brought to life/i,
       }),
     ).toBeInTheDocument()
+  })
+
+  it('links to crawlable categories and renders the selected category', () => {
+    render(<Gallery category="weddings" />)
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Weddings' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'All work' })).toHaveAttribute('href', '/work/')
+    expect(screen.getByRole('link', { name: 'Weddings' })).toHaveAttribute('href', '/work/weddings/')
+    expect(screen.getAllByRole('img')).toHaveLength(
+      galleryItems.filter(item => item.service === 'weddings').length,
+    )
   })
 
   it('renders every gallery item', () => {

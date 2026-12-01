@@ -18,7 +18,7 @@ describe('Header', () => {
 
     expect(
       screen.getByRole('link', { name: /services/i }),
-    ).toHaveAttribute('href', '#services')
+    ).toHaveAttribute('href', '/#services')
   })
 
   it('opens and closes the navigation menu', async () => {
