@@ -25,7 +25,7 @@ function Footer() {
             <nav aria-label="Footer navigation">
               <a href="#">Home</a>
               <a href="#services">Services</a>
-              <a href="#gallery">Gallery</a>
+              <a href="#/work">Gallery</a>
               <a href="#about">About</a>
               <a href="#contact">Request a Quote</a>
             </nav>

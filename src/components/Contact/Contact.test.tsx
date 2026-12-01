@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
+import { submitQuoteRequest } from '../../services/quoteService'
 import Contact from './Contact'
+
+vi.mock('../../services/quoteService')
 
 describe('Contact', () => {
   it('renders the quote form', () => {
@@ -36,6 +39,7 @@ describe('Contact', () => {
   })
 
   it('submits the quote request when the form is submitted', async () => {
+    vi.mocked(submitQuoteRequest).mockResolvedValueOnce(undefined)
     const user = userEvent.setup()
 
     render(<Contact />)
@@ -61,6 +65,17 @@ describe('Contact', () => {
 
     await user.click(submitButton)
 
-    expect(submitButton).toBeDisabled()
+    expect(submitQuoteRequest).toHaveBeenCalledExactlyOnceWith({
+      name: 'Priya',
+      email: 'priya@example.com',
+      phone: '555-1234',
+      eventType: 'wedding',
+      eventDate: '2023-12-01',
+      location: 'Whitby, ON',
+      guestCount: '100',
+      message: 'We would like a beautiful wedding setup.',
+    })
+    expect(await screen.findByRole('status')).toBeVisible()
+    expect(submitButton).toBeEnabled()
   })
 })

@@ -1,9 +1,17 @@
+import { workHref, type WorkCategory } from '../../data/workNavigation'
+import ceremony from '../../assets/images/gallery/white-pillars.webp'
+import reception from '../../assets/images/gallery/cream-lounge.webp'
+import birthday from '../../assets/images/gallery/birthday.webp'
+import traditional from '../../assets/images/gallery/gold-canopy.webp'
+import babyShower from '../../assets/images/gallery/baby-shower.webp'
+import specialEvent from '../../assets/images/gallery/special-event.webp'
 import './Services.css'
 
 type Service = {
   title: string
   description: string
-  theme: string
+  image: string
+  category: WorkCategory
 }
 
 const services: Service[] = [
@@ -11,37 +19,43 @@ const services: Service[] = [
     title: 'Weddings',
     description:
       'Elegant decor thoughtfully designed around your ceremony, venue, and vision.',
-    theme: 'blush',
+    image: ceremony,
+    category: "weddings",
   },
   {
     title: 'Receptions & Engagements',
     description:
       'Beautiful settings for engagements, receptions, and the celebrations surrounding your big day.',
-    theme: 'champagne',
+    image: reception,
+    category: "receptions",
   },
   {
     title: 'Birthdays',
     description:
       'Personalized decor for milestone birthdays, intimate celebrations, and everything in between.',
-    theme: 'peach',
+    image: birthday,
+    category: "birthdays",
   },
   {
     title: 'Traditional Celebrations',
     description:
       'Meaningful decor for traditional ceremonies and culturally significant family celebrations.',
-    theme: 'sage',
+    image: traditional,
+    category: "traditional",
   },
   {
     title: 'Baby Showers',
     description:
       'Warm and elegant settings for baby showers, seemantham, and welcoming a new beginning.',
-    theme: 'rose',
+    image: babyShower,
+    category: "baby-showers",
   },
   {
     title: 'Corporate & Special Events',
     description:
       'Polished event styling for corporate gatherings, communions, and other special occasions.',
-    theme: 'lavender',
+    image: specialEvent,
+    category: "special-events",
   },
 ]
 
@@ -67,21 +81,18 @@ function Services() {
         </div>
 
         <div className="services__grid">
-          {services.map((service, index) => (
-            <article
-              className={`service-card service-card--${service.theme}`}
+          {services.map((service) => (
+            <a
+              className="service-card"
+              href={workHref(service.category)}
               key={service.title}
             >
-              <span className="service-card__number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              <h3 className="service-card__title">{service.title}</h3>
-
-              <p className="service-card__description">
-                {service.description}
-              </p>
-            </article>
+              <img className="service-card__image" src={service.image} alt="" loading="lazy" decoding="async" />
+              <div className="service-card__content">
+                <h3 className="service-card__title">{service.title}</h3>
+                <p className="service-card__description">{service.description}</p>
+              </div>
+            </a>
           ))}
         </div>
       </div>

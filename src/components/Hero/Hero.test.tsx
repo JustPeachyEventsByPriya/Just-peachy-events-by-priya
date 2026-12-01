@@ -20,7 +20,7 @@ describe('Hero', () => {
 
     expect(
       screen.getByRole('link', { name: /explore our work/i }),
-    ).toHaveAttribute('href', '#gallery')
+    ).toHaveAttribute('href', '#/work')
 
     expect(
       screen.getByRole('link', { name: /get a quote/i }),

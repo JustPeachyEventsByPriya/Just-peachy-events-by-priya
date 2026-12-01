@@ -8,8 +8,8 @@ describe('Footer', () => {
     render(<Footer />)
 
     expect(
-      screen.getByText(/just peachy events/i),
-    ).toBeInTheDocument()
+      screen.getByRole('link', { name: 'Just Peachy Events home' }),
+    ).toHaveAttribute('href', '#')
 
     expect(
       screen.getByText(/serving durham region/i),
@@ -34,7 +34,7 @@ describe('Footer', () => {
 
     expect(
       screen.getByRole('link', { name: /gallery/i }),
-    ).toHaveAttribute('href', '#gallery')
+    ).toHaveAttribute('href', '#/work')
 
     expect(
       screen.getByRole('link', { name: /request a quote/i }),

@@ -28,10 +28,10 @@
   background:
     linear-gradient(
       90deg,
-      rgba(28, 22, 19, 0.7) 0%,
-      rgba(28, 22, 19, 0.48) 28%,
-      rgba(28, 22, 19, 0.15) 58%,
-      rgba(28, 22, 19, 0) 78%
+      rgba(42, 10, 32, 0.90) 0%,
+      rgba(42, 10, 32, 0.76) 28%,
+      rgba(42, 10, 32, 0.35) 58%,
+      rgba(42, 10, 32, 0) 78%
     );
 
   z-index: -1;
@@ -48,6 +48,7 @@
 }
 
 .hero__eyebrow {
+  color: var(--color-gold);
   margin: 0 0 16px;
 
   font-size: 0.8rem;
@@ -58,10 +59,10 @@
 }
 
 .hero__title {
-  max-width: 520px;
+  max-width: 620px;
   margin: 0;
 
-  font-size: clamp(2.5rem, 3.8vw, 3.75rem);
+  font-size: clamp(2.8rem, 5vw, 5rem);
   line-height: 1.08;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -103,7 +104,7 @@
 }
 
 .hero__button--primary {
-  background: #ffffff;
+  background: var(--color-gold);
   color: var(--color-text);
 }
 
@@ -127,7 +128,7 @@
   }
 
   .hero__content {
-    padding: 64px 20px;
+    padding: 112px 20px 58px;
   }
 
   .hero__description {
@@ -138,4 +139,7 @@
     align-items: flex-start;
     flex-direction: column;
   }
+}
+@media (max-width: 768px) {
+  .hero__overlay { background: linear-gradient(90deg, #2a0a20e8, #2a0a208f); }
 }

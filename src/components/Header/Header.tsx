@@ -4,7 +4,7 @@ import './Header.css';
 const navigation = [
   { label: 'Home', href: '#' },
   { label: 'Services', href: '#services' },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Gallery', href: '#/work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]

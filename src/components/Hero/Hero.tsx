@@ -1,4 +1,6 @@
-import heroImage from '../../assets/images/hero/hero-main.jpg'
+import heroSmall from '../../assets/images/hero/reception-stage-960.webp'
+import heroLarge from '../../assets/images/hero/reception-stage-1920.webp'
+import { workHref } from '../../data/workNavigation'
 import './Hero.css'
 
 function Hero() {
@@ -6,7 +8,10 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <img
         className="hero__image"
-        src={heroImage}
+        src={heroLarge}
+        srcSet={`${heroSmall} 960w, ${heroLarge} 1920w`}
+        sizes="100vw"
+        fetchPriority="high"
         alt="Elegant event decor by Just Peachy Events"
       />
 
@@ -26,7 +31,7 @@ function Hero() {
         </p>
 
         <div className="hero__actions">
-          <a className="hero__button hero__button--primary" href="#gallery">
+          <a className="hero__button hero__button--primary" href={workHref()}>
             Explore Our Work
           </a>
 

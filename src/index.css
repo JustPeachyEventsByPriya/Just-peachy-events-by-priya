@@ -3,15 +3,19 @@
     Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 
-  color: #2f2926;
-  background: #fffaf7;
+  color: var(--color-text);
+  background: var(--color-background);
 
-  --color-background: #fffaf7;
-  --color-surface: #ffffff;
-  --color-text: #2f2926;
-  --color-text-muted: #766b65;
-  --color-accent: #d98272;
-  --color-border: #eee4df;
+  --color-background: #fbf6ef;
+  --color-surface: #fffaf6;
+  --color-text: #351027;
+  --color-text-muted: #674f57;
+  --color-accent: #824a2e;
+  --color-border: #decacf;
+  --color-plum: #2a0a20;
+  --color-gold: #e2bf87;
+  --color-blush: #f0dbdd;
+  --font-display: 'Peachy Display', Georgia, serif;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -37,4 +41,11 @@ input,
 textarea,
 select {
   font: inherit;
-}
+}@font-face { font-family: 'Peachy Display'; src: url('./assets/display.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Peachy Display'; src: url('./assets/display-italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+section[id] { scroll-margin-top: 77px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.work-page { padding-block-start: 77px; }

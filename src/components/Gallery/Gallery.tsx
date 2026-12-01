@@ -1,7 +1,10 @@
 import { galleryItems } from '../../data/gallery'
+import { workCategories, workHref, type WorkCategory } from '../../data/workNavigation'
 import './Gallery.css'
 
-function Gallery() {
+function Gallery({ category }: { category?: WorkCategory } = {}) {
+  const visible = category ? galleryItems.filter(item => item.service === category) : galleryItems
+
   return (
     <section
       className="gallery"
@@ -24,14 +27,22 @@ function Gallery() {
           </p>
         </div>
 
+        <div className="gallery__filters" role="group" aria-label="Filter event gallery">
+          <a href={workHref()} aria-current={category === undefined ? "true" : undefined}>All work</a>
+          {workCategories.map(([id, label]) => (
+            <a key={id} href={workHref(id)} aria-current={category === id ? "true" : undefined}>{label}</a>
+          ))}
+        </div>
+        <p className="gallery__count" role="status">{visible.length} designs</p>
         <div className="gallery__grid">
-          {galleryItems.map((item) => (
+          {visible.map((item) => (
             <article className="gallery-card" key={item.id}>
               <img
                 className="gallery-card__image"
                 src={item.imageUrl}
                 alt={item.alt}
                 loading="lazy"
+                decoding="async"
               />
 
               <div className="gallery-card__overlay">
