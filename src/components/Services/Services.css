@@ -92,9 +92,29 @@
   line-height: 1.55;
 }
 
+.service-card--caption-below {
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+}
+
+.service-card--caption-below .service-card__image {
+  position: static;
+  z-index: auto;
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: center 38%;
+}
+
+.service-card--caption-below .service-card__content {
+  align-content: center;
+  padding-top: 24px;
+  background: var(--color-plum);
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-card__image { transition: transform 450ms ease; }
-  .service-card:hover .service-card__image { transform: scale(1.04); }
+  .service-card:not(.service-card--caption-below):hover .service-card__image { transform: scale(1.04); }
 }
 
 @media (max-width: 900px) {

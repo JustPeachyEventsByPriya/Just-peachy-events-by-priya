@@ -1,9 +1,9 @@
 import { workHref, type WorkCategory } from '../../data/workNavigation'
 import ceremony from '../../assets/images/gallery/white-pillars.webp'
 import reception from '../../assets/images/gallery/cream-lounge.webp'
-import birthday from '../../assets/images/gallery/birthday.webp'
-import traditional from '../../assets/images/gallery/gold-canopy.webp'
-import babyShower from '../../assets/images/gallery/baby-shower.webp'
+import haldiMehendis from '../../assets/images/gallery/haldi-mehendis.webp'
+import traditional from '../../assets/images/gallery/traditional-celebrations.webp'
+import babyShower from '../../assets/images/gallery/baby-shower-service.webp'
 import specialEvent from '../../assets/images/gallery/special-event.webp'
 import './Services.css'
 
@@ -12,6 +12,7 @@ type Service = {
   description: string
   image: string
   category: WorkCategory
+  captionBelow?: boolean
 }
 
 const services: Service[] = [
@@ -30,11 +31,11 @@ const services: Service[] = [
     category: "receptions",
   },
   {
-    title: 'Birthdays',
+    title: 'Haldi/Mehendis',
     description:
-      'Personalized decor for milestone birthdays, intimate celebrations, and everything in between.',
-    image: birthday,
-    category: "birthdays",
+      'Colourful florals, layered draping, and traditional décor for Haldi and Mehendi celebrations.',
+    image: haldiMehendis,
+    category: "haldi-mehendis",
   },
   {
     title: 'Traditional Celebrations',
@@ -42,6 +43,7 @@ const services: Service[] = [
       'Meaningful decor for traditional ceremonies and culturally significant family celebrations.',
     image: traditional,
     category: "traditional",
+    captionBelow: true,
   },
   {
     title: 'Baby Showers',
@@ -49,6 +51,7 @@ const services: Service[] = [
       'Warm and elegant settings for baby showers, seemantham, and welcoming a new beginning.',
     image: babyShower,
     category: "baby-showers",
+    captionBelow: true,
   },
   {
     title: 'Corporate & Special Events',
@@ -83,7 +86,7 @@ function Services() {
         <div className="services__grid">
           {services.map((service) => (
             <a
-              className="service-card"
+              className={service.captionBelow ? 'service-card service-card--caption-below' : 'service-card'}
               href={workHref(service.category)}
               key={service.title}
             >

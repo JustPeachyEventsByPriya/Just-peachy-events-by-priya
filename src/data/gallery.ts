@@ -3,23 +3,21 @@ import design0 from '../assets/images/gallery/white-pillars.webp'
 import design1 from '../assets/images/gallery/cream-lounge.webp'
 import design2 from '../assets/images/gallery/gold-canopy.webp'
 import design3 from '../assets/images/gallery/ruby-arch.webp'
-import design4 from '../assets/images/gallery/butterfly-backdrop.webp'
 import design5 from '../assets/images/gallery/shell-seat.webp'
 import design6 from '../assets/images/gallery/blue-tablescape.webp'
 import design7 from '../assets/images/gallery/woven-lanterns.webp'
 import weddingImage from '../assets/images/gallery/wedding.webp'
 import engagementImage from '../assets/images/gallery/engagement.webp'
-import birthdayImage from '../assets/images/gallery/birthday.webp'
+import haldiMehendis from '../assets/images/gallery/haldi-mehendis.webp'
 import traditionalImage from '../assets/images/gallery/traditional.webp'
 import babyShowerImage from '../assets/images/gallery/baby-shower.webp'
 import specialEventImage from '../assets/images/gallery/special-event.webp'
 import traditionalSwing from '../assets/images/gallery/traditional-swing.webp'
-import pastelBalloonBackdrop from '../assets/images/gallery/pastel-balloon-backdrop.webp'
 import peacockChairs from '../assets/images/gallery/peacock-chairs.webp'
 import illuminatedFloralArch from '../assets/images/gallery/illuminated-floral-arch.webp'
 import blushLoveseat from '../assets/images/gallery/blush-loveseat.webp'
 
-export const galleryGroups = ["Weddings & Engagements","Milestones","Traditional Celebrations","Styling Details"] as const
+export const galleryGroups = ["Weddings & Engagements","Milestones","Traditional Celebrations","Styling Details","Haldi/Mehendis"] as const
 
 export type GalleryGroup = typeof galleryGroups[number]
 
@@ -42,12 +40,12 @@ export const galleryItems: GalleryItem[] = [
     alt: 'Carved wooden swing between ivory chairs beneath red and gold florals',
   },
   {
-    id: 'pastel-balloon-backdrop',
-    service: 'birthdays',
-    title: 'Pastel Balloon Backdrop',
-    category: galleryGroups[1],
-    imageUrl: pastelBalloonBackdrop,
-    alt: 'Pink and lavender balloons and floral arrangements surrounding gold plinths',
+    id: 'haldi-mehendi-swing',
+    service: 'haldi-mehendis',
+    title: 'Haldi & Mehendi Swing',
+    category: 'Haldi/Mehendis',
+    imageUrl: haldiMehendis,
+    alt: 'Carved wooden swing with pink cushions under colourful florals and draping',
   },
   {
     id: 'peacock-chairs',
@@ -88,14 +86,6 @@ export const galleryItems: GalleryItem[] = [
     category: galleryGroups[0],
     imageUrl: engagementImage,
     alt: 'Engagement decor by Just Peachy Events',
-  },
-  {
-    id: 'birthday-1',
-    service: 'birthdays',
-    title: 'Birthday Celebration',
-    category: galleryGroups[1],
-    imageUrl: birthdayImage,
-    alt: 'Birthday decor by Just Peachy Events',
   },
   {
     id: 'traditional-1',
@@ -152,14 +142,6 @@ export const galleryItems: GalleryItem[] = [
     category: galleryGroups[2],
     imageUrl: design3,
     alt: "Round red and blush floral arch with a low bench",
-  },
-  {
-    id: "butterfly-backdrop",
-    service: 'birthdays',
-    title: "Lavender Butterfly Backdrop",
-    category: galleryGroups[1],
-    imageUrl: design4,
-    alt: "Lavender butterfly backdrop and a purple and ivory floral arch",
   },
   {
     id: "shell-seat",

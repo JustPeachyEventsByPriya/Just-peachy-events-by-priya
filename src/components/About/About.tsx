@@ -19,7 +19,7 @@ function About() {
           </div>
 
           <div className="about__story">
-            <p><b>Just Peachy Events by Priya is a GTA event décor company creating personalized décor for weddings, engagements, receptions, birthdays, baby showers, traditional Indian celebrations, corporate events, and other special occasions.
+            <p><b>Just Peachy Events by Priya is a GTA event décor company creating personalized décor for weddings, engagements, receptions, Haldi and Mehendi ceremonies, baby showers, traditional Indian celebrations, corporate events, and other special occasions.
             </b></p>
 
             <p>

@@ -21,7 +21,7 @@ describe('Services', () => {
     const expectedServices = [
       'Weddings',
       'Receptions & Engagements',
-      'Birthdays',
+      'Haldi/Mehendis',
       'Traditional Celebrations',
       'Baby Showers',
       'Corporate & Special Events',
@@ -32,5 +32,10 @@ describe('Services', () => {
         screen.getByRole('heading', { level: 3, name: service }),
       ).toBeInTheDocument()
     })
+
+    expect(screen.getByRole('link', { name: /^Haldi\/Mehendis/ })).toHaveAttribute(
+      'href',
+      '/work/haldi-mehendis/',
+    )
   })
 })

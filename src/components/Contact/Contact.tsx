@@ -220,7 +220,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
                 <option value="engagement-reception">
                   Engagement / Reception
                 </option>
-                <option value="birthday">Birthday</option>
+                <option value="haldi-mehendis">Haldi/Mehendi</option>
                 <option value="baby-shower">Baby Shower</option>
                 <option value="traditional">
                   Traditional Celebration

@@ -7,7 +7,9 @@ import { readWorkRoute, workHref } from './data/workNavigation'
 const { pathname, hash, search } = window.location
 const legacyRoute = readWorkRoute(hash.slice(1))
 
-if (pathname === '/' && (legacyRoute.isWork || hash === '#gallery')) {
+const legacyGallery = ['#gallery', '#/work/birthdays', '#/work/birthdays/'].includes(hash)
+
+if (pathname === '/' && (legacyRoute.isWork || legacyGallery)) {
   window.location.replace(workHref(legacyRoute.category) + search)
 } else {
   const root = document.getElementById('root')!

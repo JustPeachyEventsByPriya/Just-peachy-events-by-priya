@@ -8,8 +8,8 @@ export const workCategories = [
     "Receptions & Engagements"
   ],
   [
-    "birthdays",
-    "Birthdays"
+    "haldi-mehendis",
+    "Haldi/Mehendis"
   ],
   [
     "traditional",
